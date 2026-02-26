@@ -1,0 +1,74 @@
+<title>用户列表</title>
+
+<div class="layui-card layadmin-header">
+    <div class="layui-breadcrumb" lay-filter="breadcrumb">
+        <a lay-href="">首页</a>
+        <a><cite>系统</cite></a>
+        <a><cite>用户</cite></a>
+    </div>
+</div>
+
+<script id="page-flag" template data-page="index"></script>
+
+<div class="layui-fluid">
+    <div class="layui-card">
+        <div class="layui-card-header layuiadmin-card-header-auto">
+
+            <form action="" class="layui-form">
+                <div class="layui-form-item">
+                    <div class="layui-input-inline">
+                        <input type="text" name="name" placeholder="姓名" class="layui-input">
+                    </div>
+
+                    <div class="layui-input-inline">
+                        <input type="text" name="email" placeholder="邮箱" class="layui-input">
+                    </div>
+
+                    <div class="layui-inline">
+                        <button class="layui-btn layuiadmin-btn-admin" type="submit" lay-submit
+                                lay-filter="LAY-set-administrators-list-search-btn"
+                                id="LAY-set-administrators-list-search-btn">
+                            <i class="layui-icon layui-icon-search layuiadmin-button-btn"></i>
+                        </button>
+                        <button class="layui-btn layui-btn-primary layuiadmin-btn-admin" type="reset"
+                                id="LAY-set-administrators-list-reset-btn">
+                            <i class="layui-icon layui-icon-refresh layuiadmin-button-btn"></i>
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+        </div>
+
+        <div class="layui-card-body">
+            <table class="layui-table" id="LAY-set-administrators-list-table"
+                   lay-filter="LAY-set-administrators-list-table"></table>
+        </div>
+    </div>
+
+    <div class="layui-card">
+        <div class="layui-card-header">操作日志</div>
+        <div class="layui-card-body">
+            <table class="layui-table" id="LAY-user-log-table" lay-filter="LAY-user-log-table"></table>
+        </div>
+    </div>
+</div>
+
+<script id="LAY-set-administrators-list-table-status-tpl" type="text/html">
+
+    {{# if (d.status) { }}
+    <button class="layui-btn layui-btn-xs" type="button">启用</button>
+    {{# } else { }}
+    <span class="layui-badge layui-bg-gray">已禁用</span>
+    <button class="layui-btn layui-btn-xs layui-btn-warm js-user-unlock" type="button" data-id="{{ d.id }}">解封</button>
+    {{# } }}
+</script>
+
+
+<script id="LAY-set-administrators-list-table-toolbar-tpl" type="text/html">
+    <button class="layui-btn layui-btn-sm layui-btn-normal" type="button" lay-href="set/administrators/list_add">新增</button>
+</script>
+
+<script>
+    layui.use('user', layui.factory('user'))
+</script>

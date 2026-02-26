@@ -1,0 +1,106 @@
+form.abm-form {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+form.abm-form .layui-form-item {
+    margin-bottom: 25px;
+}
+
+.layui-form.abm-lg_label-form .layui-form-label {
+    width: 110px;
+    padding-right: 30px;
+}
+.layui-form.abm-lg_label-form .layui-input-block {
+    margin-left: 155px;
+}
+.layui-form .layui-form-label.abm-label-required {
+    position: relative;
+}
+.layui-form .layui-form-label.abm-label-required::after {
+    content: '*';
+    position: absolute;
+    right: 13px;
+    top: 14px;
+    font-size: 1.8em;
+    color: #f00;
+}
+.layui-form.type2 .layui-form-label.abm-label-required::after {
+    position: relative;
+    left: 10px;
+    top: 9px;
+}
+
+.layui-form.abm-xlg_label-form .layui-form-label {
+    width: 180px;
+    padding-right: 30px;
+}
+.layui-form.abm-xlg_label-form .layui-input-block {
+    margin-left: 225px;
+}
+.layui-form.type2 .layui-form-label {
+    width: 100%;
+    padding-right: 0;
+    padding-left: 0;
+    padding-bottom: 2px;
+    text-align: left;
+    float: unset;
+}
+.layui-form.type2 .layui-input-block {
+    margin-left: 0;
+}
+
+.abm-input-group {
+    display: flex;
+    align-items: stretch;
+}
+
+.abm-input-group .abm-input-prepend,
+.abm-input-group .abm-input-append {
+    display: flex;
+    align-items: center;
+    background-color: #f8f8f8;
+    border: 1px solid #e6e6e6;
+    padding: 0 15px;
+}
+
+.abm-input-group * {
+    -webkit-border-radius: 2px;
+    -moz-border-radius: 2px;
+    border-radius: 2px;
+}
+
+.abm-input-group .abm-input-prepend {
+    border-right: 0;
+}
+
+.abm-input-group .abm-input-append {
+    border-left: 0;
+}
+
+.abm-input-group *:not(:first-child),
+.abm-input-group *:not(:first-child) * {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+
+.abm-input-group *:not(:last-child),
+.abm-input-group *:not(:last-child) * {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.abm-input-group .layui-select-title input {
+    border: none;
+    background-color: transparent;
+    height: 36px;
+}
+
+.abm-form .layui-form-mid {
+    display: flex;
+    align-items: center;
+    padding: 0 !important;
+    height: 38px;
+}

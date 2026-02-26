@@ -1,0 +1,67 @@
+.abm-header-panel {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-top: 0;
+    margin-top: 15px;
+    padding: 0;
+    box-shadow: 0 3px 3px 0 #e6e6e6;
+    background-image: url('/assets/images/table/abm-table-tool-bg.gif');
+    background-size: cover;
+}
+
+.abm-header-panel .fl {
+    float: left;
+}
+
+.abm-header-panel .fr {
+    float: right;
+    display: flex;
+}
+
+.abm-header-panel .fr .layui-btn {
+    background-color: transparent;
+    color: #333333;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 0;
+    line-height: 1.2;
+    white-space: unset;
+    height: auto;
+    min-height: 38px;
+}
+
+.abm-header-panel .fr .layui-btn.main-btn {
+    background-color: #EF6331;
+    color: #ffffff;
+}
+
+.address_type_title {
+    background-color: #e6e6e6;
+    border: 1px solid #999999;
+    padding: 15px;
+}
+.address_type_title + .address_type_title {
+    margin-top: -1px;
+}
+
+.address_type_title.active {
+    background-color: #ffffff;
+}
+
+.address_type_title .active-show {
+    display: none;
+    color: red;
+}
+
+.address_type_title.active .active-show {
+    display: unset;
+}
+
+.default_billing_address p {
+    line-height: 26px;
+}
+
+.layui-layout-admin .layui-body .layadmin-tabsbody-item {
+    overflow-y: scroll;
+}

@@ -1,0 +1,44 @@
+.abm-table-actions {
+    position: fixed;
+    display: none;
+    z-index: 100;
+    min-width: 80px;
+}
+.abm-table-actions.show {
+    display: block;
+}
+.abm-table-actions-icon {
+    cursor: pointer;
+    color: #ababab;
+}
+.abm-table-actions-icon:hover {
+    color: #333333;
+}
+.abm-table-actions .layui-form-select dl {
+    display: block;
+    top: 0;
+    /*top: -1em;*/
+    /*right: -1em;*/
+    /*left: auto;*/
+    position: relative;
+}
+
+.abm-table-actions .layui-form-select dl dd,
+.abm-table-actions .layui-form-select dl dt {
+    line-height: 28px;
+}
+
+.abm-table-actions .layui-form-select dl dd:hover {
+    color: #ffffff;
+    background-color: #5FB878;
+    transition: 0s color, 0s background-color;
+}
+
+.abm-table-column-link{
+    color: #01AAED;
+}
+
+.table-enable-wrap .layui-table-cell {
+    height: auto;
+    white-space: normal;
+}

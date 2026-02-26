@@ -1,0 +1,78 @@
+<script type="text/html" template>
+  <link rel="stylesheet" href="{{ layui.setter.base }}style/login.css?v={{ layui.admin.v }}-1" media="all">
+</script>
+ 
+
+<div class="layadmin-user-login layadmin-user-display-show" id="LAY-user-login" style="display: none;">
+  <div class="layadmin-user-login-main">
+    <div class="layadmin-user-login-box layadmin-user-login-header">
+      <h2>项目管理系统</h2>
+      <p>忘记密码</p>
+    </div>
+    <div class="layadmin-user-login-box layadmin-user-login-body layui-form">
+
+      <script type="text/html" template>
+        {{# if(layui.router().search.type === 'resetpass'){ }}
+          <div class="layui-form-item">
+            <label class="layadmin-user-login-icon layui-icon layui-icon-password" for="LAY-user-login-password"></label>
+            <input type="hidden" name="email" value="{{ layui.router().search.email ? decodeURIComponent(layui.router().search.email) : '' }}" />
+            <input type="hidden" name="token" value="{{ layui.router().search.token ? decodeURIComponent(layui.router().search.token) : '' }}" />
+            <input type="password" name="password" id="LAY-user-login-password" lay-verify="required|password" placeholder="请输入新密码" class="layui-input">
+          </div>
+          <div class="layui-form-item">
+            <label class="layadmin-user-login-icon layui-icon layui-icon-password" for="LAY-user-login-repassword"></label>
+            <input type="password" name="repassword" id="LAY-user-login-repassword" lay-verify="required|password" placeholder="请确认新密码" class="layui-input">
+          </div>
+          <div class="layui-form-item">
+            <button class="layui-btn layui-btn-fluid" lay-submit lay-filter="LAY-user-forget-resetpass">重置密码</button>
+          </div>
+        {{# } else { }}
+          <div class="layui-form-item">
+            <label class="layadmin-user-login-icon layui-icon layui-icon-email" for="LAY-user-login-email"></label>
+            <input type="text" name="email" id="LAY-user-login-email" lay-verify="required|email" placeholder="注册时使用的邮箱地址" class="layui-input">
+          </div>
+          <div class="layui-form-item">
+            <div class="layui-row">
+              <div class="layui-col-xs7">
+                <label class="layadmin-user-login-icon layui-icon layui-icon-vercode" for="LAY-user-login-captcha"></label>
+                <input type="text" name="captcha" id="LAY-user-login-captcha" lay-verify="required" placeholder="图形验证码" class="layui-input">
+                <input type="hidden" name="key" id="LAY-user-login-key" lay-verify="required" class="layui-input">
+              </div>
+              <div class="layui-col-xs5">
+                <div style="margin-left: 10px;">
+                  <img src="" class="layadmin-user-login-codeimg" id="LAY-user-get-vercode" data-captcha-owner="page" title="点击刷新">
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="layui-form-item">
+            <div class="layui-row">
+              <div class="layui-col-xs7">
+                <label class="layadmin-user-login-icon layui-icon layui-icon-vercode" for="LAY-user-login-smscode"></label>
+                <input type="text" name="vercode" id="LAY-user-login-smscode" lay-verify="required|number" placeholder="邮箱验证码" class="layui-input">
+              </div>
+              <div class="layui-col-xs5">
+                <div style="margin-left: 10px;">
+                  <button type="button" class="layui-btn layui-btn-primary layui-btn-fluid" id="LAY-user-forget-getsmscode">获取验证码</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="layui-form-item">
+            <button class="layui-btn layui-btn-fluid" lay-submit lay-filter="LAY-user-forget-submit">下一步</button>
+          </div>
+        {{# } }}
+      </script>
+
+    </div>
+  </div>
+
+  <div class="layui-trans layadmin-user-login-footer">
+    <p>© 2026 <a href="https://www.tonyblog.cn/" target="_blank">tonyblog.cn</a></p>
+  </div>
+
+</div>
+
+<script>
+  layui.use('user.forget', layui.factory('user.forget'));
+</script>

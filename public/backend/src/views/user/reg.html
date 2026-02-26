@@ -1,0 +1,83 @@
+
+<script type="text/html" template>
+  <link rel="stylesheet" href="{{ layui.setter.base }}style/login.css?v={{ layui.admin.v }}-1" media="all">
+</script>
+
+
+<div class="layadmin-user-login layadmin-user-display-show" id="LAY-user-login" style="display: none;">
+  <div class="layadmin-user-login-main">
+    <div class="layadmin-user-login-box layadmin-user-login-header">
+      <h2>用户注册</h2>
+      <p>项目管理系统</p>
+    </div>
+    <div class="layadmin-user-login-box layadmin-user-login-body layui-form">
+      <div class="layui-form-item">
+        <label class="layadmin-user-login-icon layui-icon layui-icon-email" for="LAY-user-login-email"></label>
+        <input type="text" name="email" id="LAY-user-login-email" lay-verify="required|email" placeholder="请输入邮箱地址" class="layui-input">
+      </div>
+      <div class="layui-form-item">
+        <div class="layui-row">
+          <div class="layui-col-xs7">
+            <label class="layadmin-user-login-icon layui-icon layui-icon-vercode" for="LAY-user-login-captcha"></label>
+            <input type="text" name="captcha" id="LAY-user-login-captcha" lay-verify="required" placeholder="图形验证码" class="layui-input">
+            <input type="hidden" name="key" id="LAY-user-login-key" lay-verify="required" class="layui-input">
+          </div>
+          <div class="layui-col-xs5">
+            <div style="margin-left: 10px;">
+              <img src="" class="layadmin-user-login-codeimg" id="LAY-user-get-vercode" data-captcha-owner="page" title="点击刷新">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="layui-form-item">
+        <div class="layui-row">
+          <div class="layui-col-xs7">
+            <label class="layadmin-user-login-icon layui-icon layui-icon-vercode" for="LAY-user-login-vercode"></label>
+            <input type="text" name="vercode" id="LAY-user-login-vercode" lay-verify="required" placeholder="邮箱验证码" class="layui-input">
+          </div>
+          <div class="layui-col-xs5">
+            <div style="margin-left: 10px;">
+              <button type="button" class="layui-btn layui-btn-primary layui-btn-fluid" id="LAY-user-reg-getsmscode">获取验证码</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="layui-form-item">
+        <label class="layadmin-user-login-icon layui-icon layui-icon-password" for="LAY-user-login-password"></label>
+        <input type="password" name="password" id="LAY-user-login-password" lay-verify="pass" placeholder="请输入登录密码" class="layui-input">
+      </div>
+      <div class="layui-form-item">
+        <label class="layadmin-user-login-icon layui-icon layui-icon-password" for="LAY-user-login-repass"></label>
+        <input type="password" name="repass" id="LAY-user-login-repass" lay-verify="required" placeholder="请确认登录密码" class="layui-input">
+      </div>
+      <div class="layui-form-item">
+        <label class="layadmin-user-login-icon layui-icon layui-icon-username" for="LAY-user-login-nickname"></label>
+        <input type="text" name="nickname" id="LAY-user-login-nickname" lay-verify="nickname" placeholder="请输入昵称" class="layui-input">
+      </div>
+      <div class="layui-form-item">
+        <input type="checkbox" name="agreement" lay-skin="primary" title="我已阅读并同意用户协议" checked>
+      </div>
+      <div class="layui-form-item">
+        <button class="layui-btn layui-btn-fluid" lay-submit lay-filter="LAY-user-reg-submit">注 册</button>
+      </div>
+      <div class="layui-trans layui-form-item layadmin-user-login-other">
+        <a lay-href="/user/login" class="layadmin-user-jump-change layadmin-link">已有账号？立即登录</a>
+      </div>
+    </div>
+  </div>
+  
+  <div class="layui-trans layadmin-user-login-footer">
+
+    <p>© 2026 <a href="https://www.tonyblog.cn/" target="_blank">tonyblog.cn</a></p>
+    <!--<p>-->
+      <!--<span><a href="http://www.layui.com/admin/#get" target="_blank">获取授权</a></span>-->
+      <!--<span><a href="http://www.layui.com/admin/pro/" target="_blank">在线演示</a></span>-->
+      <!--<span><a href="http://www.layui.com/admin/" target="_blank">前往官网</a></span>-->
+    <!--</p>-->
+  </div>
+
+</div>
+
+<script>
+  layui.use('user.reg', layui.factory('user.reg'));
+</script>
