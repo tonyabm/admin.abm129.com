@@ -13,18 +13,8 @@
     <form class="layadmin-user-login-box layadmin-user-login-body layui-form" method="post">
       <div class="layui-form-item">
         <label class="layadmin-user-login-icon layui-icon layui-icon-username" for="LAY-user-login-username"></label>
-        
-          <script type="text/html" template>
-            {{# if(layui.router().search.type === 'username'){ }}
-            <input type="text" name="username" id="LAY-user-login-username" lay-verify="required" placeholder="请输入用户名"
+        <input type="text" name="email" id="LAY-user-login-username" lay-verify="required|email" placeholder="请输入邮箱地址"
           class="layui-input">
-            <a lay-href="/user/login" class="layadmin-link">使用邮箱登录</a>
-            {{# }else{ }}
-            <input type="text" name="email" id="LAY-user-login-username" lay-verify="required|email" placeholder="请输入邮箱地址"
-          class="layui-input">
-            <a lay-href="/user/login/type=username" class="layadmin-link">使用用户名登录</a>
-            {{# } }}
-          </script>
       </div>
       
       <div class="layui-form-item">

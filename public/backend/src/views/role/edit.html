@@ -1,0 +1,88 @@
+<title>Edit Role</title>
+
+<script type="text/html" template>
+    <link rel="stylesheet" href="{{ layui.setter.base }}style/modules/form.css?v={{ layui.admin.v }}-1">
+</script>
+
+<div class="layui-card layadmin-header">
+    <div class="layui-breadcrumb" lay-filter="breadcrumb">
+        <a lay-href="">Home Page</a>
+        <a><cite>System</cite></a>
+        <a lay-href="set/administrators/role">Role</a>
+        <a><cite>Edit Role</cite></a>
+    </div>
+</div>
+
+<script id="page-flag" template data-page="edit"></script>
+
+<div class="layui-card" style="border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,.06); border: 1px solid #eef1f5; margin:0;">
+    <div class="layui-card-header" style="font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 8px; padding: 12px 14px;">
+        <span style="width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#4cc3a5,#3ca0ff);display:flex;align-items:center;justify-content:center;color:#fff;">
+            <i class="layui-icon layui-icon-edit"></i>
+        </span>
+        <span style="color:#1f2d3d;">编辑角色</span>
+
+    </div>
+    <div class="layui-card-body" style="padding: 14px 16px 10px;">
+        <div class="layui-row" style="margin-bottom: 10px; color:#6b7280; font-size: 13px;">
+            <div class="layui-col-xs12" style="display:flex;align-items:center;gap:6px;">
+                <i class="layui-icon layui-icon-tips" style="color:#16b777;"></i>
+                <span>请填写角色信息，必填项已标记。</span>
+
+            </div>
+        </div>
+        <form action="" class="layui-form" lay-filter="LAY-set-administrator-role_edit-form" style="padding: 0 4px;">
+
+            <div class="layui-form-item" style="margin-bottom: 14px;">
+                <label class="layui-form-label abm-label-required">Name</label>
+                <div class="layui-input-block">
+                    <input type="text" name="name" class="layui-input" lay-verify="required" placeholder="如：admin_manager" style="border-radius: 8px;">
+
+                </div>
+            </div>
+
+            <div class="layui-form-item" style="margin-bottom: 14px;">
+                <label class="layui-form-label abm-label-required">Display Name</label>
+                <div class="layui-input-block">
+                    <input type="text" name="display_name" class="layui-input" lay-verify="required" placeholder="如：管理员" style="border-radius: 8px;">
+
+                </div>
+            </div>
+
+            <div class="layui-form-item" style="margin-bottom: 14px;">
+                <label class="layui-form-label">Guard</label>
+                <div class="layui-input-block">
+                    <select name="guard_name" lay-verify="required">
+                        <option value="api_admin">api_admin（Backend）</option>
+                        <option value="web">web</option>
+                    </select>
+                    <div class="layui-word-aux" style="margin-top:6px; font-size:12px;">选择权限作用域的 Guard。</div>
+
+                </div>
+            </div>
+
+            <div class="layui-form-item" style="margin-top: 16px;">
+                <div class="layui-input-block" style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <button class="layui-btn layui-btn-normal" type="submit" lay-submit lay-filter="LAY-set-administrator-role_edit-save-btn" style="border-radius:8px;">
+                        <i class="layui-icon layui-icon-ok"></i> 保存
+                    </button>
+                    <button class="layui-btn layui-btn-danger" type="button" id="LAY-set-administrator-role_edit-delete-btn" style="border-radius:8px;">
+                        <i class="layui-icon layui-icon-delete"></i> 删除
+                    </button>
+                    <a class="layui-btn layui-btn-primary" lay-href="set/administrators/role" style="border-radius:8px;">
+                        <i class="layui-icon layui-icon-return"></i> 取消
+                    </a>
+
+                </div>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+
+
+
+<script>
+    layui.use('role', layui.factory('role'));
+</script>

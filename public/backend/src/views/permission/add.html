@@ -1,0 +1,99 @@
+<title>Add Permission</title>
+
+<script type="text/html" template>
+    <link rel="stylesheet" href="{{ layui.setter.base }}style/modules/form.css?v={{ layui.admin.v }}-1">
+</script>
+
+<div class="layui-card layadmin-header">
+    <div class="layui-breadcrumb" lay-filter="breadcrumb">
+        <a lay-href="/">Home Page</a>
+        <a><cite>System</cite></a>
+        <a lay-href="/set/administrators/permission">Permission</a>
+        <a><cite>Add</cite></a>
+    </div>
+</div>
+
+<div id="page-flag" data-page="create"></div>
+
+<div class="layui-fluid">
+    <div class="layui-card">
+        <div class="layui-card-header">Add Permission</div>
+        <div class="layui-card-body">
+            <form action="" class="layui-form abm-lg_label-form" method="post">
+
+                {{-- 父级选择器（由 selectPro 填充） --}}
+                <div class="layui-form-item">
+                    <label class="layui-form-label abm-label-required">Parent</label>
+                    <div class="layui-input-block" id="LAY-permission-form_pid_select"></div>
+                </div>
+
+                <div class="layui-form-item">
+                    <label class="layui-form-label abm-label-required">Name</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="name" lay-verify="required"
+                               class="layui-input" placeholder="e.g. system.index">
+                    </div>
+                </div>
+
+                <div class="layui-form-item">
+                    <label class="layui-form-label abm-label-required">Display Name</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="display_name" lay-verify="required"
+                               class="layui-input" placeholder="e.g. System Management">
+                    </div>
+                </div>
+
+                <div class="layui-form-item">
+                    <label class="layui-form-label abm-label-required">Is Menu</label>
+                    <div class="layui-input-block">
+                        <input type="radio" title="Y" name="is_menu" value="1">
+                        <input type="radio" title="N" name="is_menu" value="0" checked>
+                    </div>
+                </div>
+
+                <div class="layui-form-item">
+                    <label class="layui-form-label">Jump</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="jump" class="layui-input"
+                               placeholder="e.g. set/administrators/permission">
+                    </div>
+                </div>
+
+                <div class="layui-form-item">
+                    <label class="layui-form-label">Sort</label>
+                    <div class="layui-input-block">
+                        <input type="number" name="sort" class="layui-input" placeholder="0">
+                    </div>
+                </div>
+
+                <div class="layui-form-item">
+                    <label class="layui-form-label">Icon</label>
+                    <div class="layui-input-inline">
+                        <input class="layui-input" type="hidden" name="icon">
+                    </div>
+                    <div class="layui-form-mid layui-word-aux">
+                        <span id="icon-box"></span>
+                        <button type="button" class="layui-btn layui-btn-xs choose-icon">Choose Icon</button>
+                        <button type="button" class="layui-btn layui-btn-xs layui-btn-primary reset-icon">
+                            <i class="layui-icon layui-icon-refresh"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="layui-form-item">
+                    <div class="layui-input-block">
+                        <button class="layui-btn" type="submit"
+                                lay-submit lay-filter="save-permission">Submit</button>
+                        <a class="layui-btn layui-btn-primary back_to_list"
+                           lay-href="/set/administrators/permission">Cancel</a>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    layui.use('permission', layui.factory('permission'));
+</script>

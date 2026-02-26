@@ -1,0 +1,67 @@
+<title>Create New Role</title>
+
+<script type="text/html" template>
+    <link rel="stylesheet" href="{{ layui.setter.base }}style/modules/form.css?v={{ layui.admin.v }}-1">
+</script>
+
+<div class="layui-card layadmin-header">
+    <div class="layui-breadcrumb" lay-filter="breadcrumb">
+        <a lay-href="">Home Page</a>
+        <a><cite>System</cite></a>
+        <a lay-href="set/administrators/role">Role</a>
+        <a><cite>Create New Role</cite></a>
+    </div>
+</div>
+
+<script id="page-flag" template data-page="create"></script>
+
+<div class="layui-fluid">
+    <div class="layui-card">
+        <div class="layui-card-header">Create New Role</div>
+        <div class="layui-card-body">
+            <form action="" class="layui-form abm-xlg_label-form">
+
+                <div class="layui-form-item">
+                    <label class="layui-form-label abm-label-required">Name</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="name" class="layui-input"
+                               lay-verify="required" placeholder="e.g. editor_admin">
+                    </div>
+                </div>
+
+                <div class="layui-form-item">
+                    <label class="layui-form-label abm-label-required">Display Name</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="display_name" class="layui-input"
+                               lay-verify="required" placeholder="e.g. Editor Admin">
+                    </div>
+                </div>
+
+                <div class="layui-form-item">
+                    <label class="layui-form-label">Guard</label>
+                    <div class="layui-input-block">
+                        <select name="guard_name">
+                            <option value="api_admin" selected>api_admin（Backend）</option>
+                            <option value="web">web</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="layui-form-item">
+                    <div class="layui-input-block">
+                        <button class="layui-btn" type="submit"
+                                lay-submit lay-filter="LAY-set-administrator-role_add-save-btn">
+                            Save
+                        </button>
+                        <a class="layui-btn layui-btn-primary" lay-href="set/administrators/role">Cancel</a>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    layui.use('role', layui.factory('role'));
+</script>

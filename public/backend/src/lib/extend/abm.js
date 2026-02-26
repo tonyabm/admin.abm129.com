@@ -958,6 +958,13 @@ layui.define(['setter', 'transfer', 'treeTable', 'jquery', 'selectPro', 'admin',
             });
         },
 
+        // 规范别名：abm.form.submit
+        form: {
+            submit: function (filter, action = null, disableWhenSubmit = true, lastReturn = false) {
+                return abm.formSubmit(filter, action, disableWhenSubmit, lastReturn);
+            }
+        },
+
         generateId: function (len = 10) {
             const charList = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
@@ -1233,6 +1240,11 @@ layui.define(['setter', 'transfer', 'treeTable', 'jquery', 'selectPro', 'admin',
             }, options));
         },
 
+        // 规范别名：abm.request
+        request: function (options) {
+            return abm.req(options);
+        },
+
         export: function (config = {}) {
             console.log(config);
             const url = config.url || '';
@@ -1407,6 +1419,16 @@ layui.define(['setter', 'transfer', 'treeTable', 'jquery', 'selectPro', 'admin',
          */
         successMsg: function (msg, options = {}) {
             layer.msg(msg, $.extend({ icon: 6 }, options));
+        },
+
+        /**
+         * 规范别名：abm.table
+         * @param options
+         * @param actions
+         * @returns {*}
+         */
+        table: function (options, actions = []) {
+            return abm.tableRender(options, actions);
         },
 
         /**

@@ -1,0 +1,61 @@
+<title>Permission Management</title>
+
+<div class="layui-card layadmin-header">
+    <div class="layui-breadcrumb" lay-filter="breadcrumb">
+        <a lay-href="">Home Page</a>
+        <a><cite>System</cite></a>
+        <a><cite>Permission</cite></a>
+    </div>
+</div>
+
+<script id="page-flag" data-page="index"></script>
+
+<div class="layui-fluid">
+    <div class="layui-card">
+
+        <div class="layui-card-body abm-header-action-add">
+            <div class="layui-inline">
+                <button class="layui-btn" id="LAY-set-administrators-permission-new-btn" type="button">
+                    <i class="layui-icon layui-icon-add-1"></i> Add Permission
+                </button>
+            </div>
+        </div>
+
+        <div class="layui-card-body">
+            <table id="LAY-user-back-permission"
+                   lay-filter="LAY-user-back-permission"></table>
+        </div>
+    </div>
+</div>
+
+<script id="LAY-set-administrator-permission-table-toolbar-tpl" type="text/html">
+    <button class="layui-btn layui-btn-sm layui-hide"
+            lay-event="last_level"
+            type="button"
+            id="LAY-set-administrators-permission-last_level-btn">
+        <i class="layui-icon layui-icon-return"></i> Back
+    </button>
+</script>
+
+<script id="LAY-set-administrators-permission-table-bar-tpl" type="text/html">
+    <a class="layui-btn layui-btn-xs layui-btn-normal" lay-event="sub">Sub-Permission</a>
+    <a class="layui-btn layui-btn-xs"                  lay-event="edit">Edit</a>
+</script>
+
+<script id="LAY-set-administrators-permission-table-icon-tpl" type="text/html">
+    {{# if (d.icon) { }}
+    <i class="layui-icon {{ d.icon }}"></i>
+    {{# } }}
+</script>
+
+<script id="LAY-set-administrators-permission-table-is_menu-tpl" type="text/html">
+    {{# if (d.is_menu) { }}
+    <button class="layui-btn layui-btn-xs" type="button">Y</button>
+    {{# } else { }}
+    <button class="layui-btn layui-btn-xs layui-btn-danger" type="button">N</button>
+    {{# } }}
+</script>
+
+<script>
+    layui.use('permission', layui.factory('permission'));
+</script>

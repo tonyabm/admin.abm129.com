@@ -1,0 +1,39 @@
+<title>Edit Role's Permissions</title>
+
+<div class="layui-card layadmin-header">
+    <div class="layui-breadcrumb" lay-filter="breadcrumb">
+        <a lay-href="">Home Page</a>
+        <a><cite>System</cite></a>
+        <a lay-href="set/administrators/role">Role</a>
+        <a><cite>Edit Permissions</cite></a>
+    </div>
+</div>
+
+<script id="page-flag" template data-page="permissions"></script>
+
+<div class="layui-fluid">
+    <div class="layui-card">
+        <div class="layui-card-header layuiadmin-card-header-auto">
+            <h3>
+                Edit Role's Permissions
+                [<span data-field="role.display_name" style="color:#5fb878;"></span>]
+            </h3>
+        </div>
+        <div class="layui-card-body">
+
+            {{-- 权限选择器挂载点（由 abm.renderPermissionSelector 填充） --}}
+            <div id="permission-list-box" style="min-height: 120px;"></div>
+
+            <hr style="margin: 20px 0;">
+
+            <button class="layui-btn" type="button" id="save-permission">
+                <i class="layui-icon layui-icon-ok"></i> Submit
+            </button>
+            <a class="layui-btn layui-btn-primary" lay-href="set/administrators/role">Cancel</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    layui.use('role', layui.factory('role'));
+</script>

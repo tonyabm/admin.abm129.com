@@ -37,18 +37,12 @@ layui.define(['admin', 'form', 'layer', 'setter'], function (exports) {
   form.on('submit(LAY-user-login-submit)', function (obj) {
     var field = obj.field;
 
-    // 预校验：如果切换到了用户名登录但后端尚未支持，进行提示
-    if (field.username && !field.email) {
-       // 如果路由参数 type=username，则 field.username 会有值
-       // 这里可以根据实际情况放开或限制
-    }
-
     // 1. 对密码进行 AES 加密传输
     var encryptedPassword = encryptPassword(field.password);
     
-    // 2. 准备请求参数（优先使用 email 字段）
+    // 2. 准备请求参数（仅使用 email 字段）
     var loginData = {
-      email: field.email || field.username, // 兼容处理
+      email: field.email,
       password: encryptedPassword,
       remember: field.remember
     };

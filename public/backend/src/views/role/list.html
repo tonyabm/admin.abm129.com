@@ -1,0 +1,58 @@
+<title>Role Management</title>
+
+<div class="layui-card layadmin-header">
+    <div class="layui-breadcrumb" lay-filter="breadcrumb">
+        <a lay-href="">Home Page</a>
+        <a><cite>System</cite></a>
+        <a><cite>Role</cite></a>
+    </div>
+</div>
+
+<script id="page-flag" template data-page="index"></script>
+
+<div class="layui-fluid">
+    <div class="layui-card">
+
+        <div class="layui-card-body abm-header-action-add">
+            <div class="layui-inline">
+                <button class="layui-btn" lay-href="set/administrators/role_add" type="button">
+                    <i class="layui-icon layui-icon-add-1"></i> Add Role
+                </button>
+            </div>
+        </div>
+
+        <div class="layui-card-header layuiadmin-card-header-auto">
+            <form action="" class="layui-form">
+                <div class="layui-form-item">
+                    <div class="layui-input-inline">
+                        <input type="text" name="name" placeholder="Name" class="layui-input">
+                    </div>
+                    <div class="layui-input-inline">
+                        <input type="text" name="display_name" placeholder="Display Name" class="layui-input">
+                    </div>
+                    <div class="layui-inline">
+                        <button class="layui-btn layuiadmin-btn-admin" type="submit"
+                                lay-submit lay-filter="LAY-set-administrator-role-search-btn"
+                                id="LAY-set-administrator-role-search-btn">
+                            <i class="layui-icon layui-icon-search layuiadmin-button-btn"></i>
+                        </button>
+                        <button class="layui-btn layui-btn-primary layuiadmin-btn-admin" type="reset"
+                                id="LAY-set-administrator-role-reset-btn">
+                            <i class="layui-icon layui-icon-refresh layuiadmin-button-btn"></i>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div class="layui-card-body">
+            <table class="layui-table"
+                   id="LAY-set-administrator-role-table"
+                   lay-filter="LAY-set-administrator-role-table"></table>
+        </div>
+    </div>
+</div>
+
+<script>
+    layui.use('role', layui.factory('role'));
+</script>
